@@ -39,7 +39,7 @@ async function initiatePayment() {
 
     try {
         // Step 1: Register the sale
-        const regRes = await fetch('../api/register.php', {
+        const regRes = await fetch('../api/register.js', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -61,7 +61,7 @@ async function initiatePayment() {
         const registrationId = regData.registration_id;
 
         // Step 2: Trigger STK Push
-        const mpesaRes = await fetch('../api/mpesa.php', {
+        const mpesaRes = await fetch('../api/mpesa.js', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -96,7 +96,7 @@ async function pollPaymentStatus(checkoutRequestId, registrationId, icon, title,
     const poll = async () => {
         attempts++;
         try {
-            const res = await fetch('../api/mpesa.php?action=status&checkout_request_id=' + encodeURIComponent(checkoutRequestId) + '&registration_id=' + registrationId);
+            const res = await fetch('../api/mpesa.js?action=status&checkout_request_id=' + encodeURIComponent(checkoutRequestId) + '&registration_id=' + registrationId);
             const data = await res.json();
 
             if (data.status === 'confirmed') {

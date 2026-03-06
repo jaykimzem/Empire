@@ -13,8 +13,8 @@
 
 /* ── NAVBAR: scroll behavior + hamburger ── */
 (function () {
-  const navbar   = document.querySelector('.navbar');
-  const burger   = document.querySelector('.hamburger');
+  const navbar = document.querySelector('.navbar');
+  const burger = document.querySelector('.hamburger');
   const mobileNav = document.querySelector('.mobile-nav');
   if (!navbar) return;
 
@@ -82,11 +82,11 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = form.querySelector('input[type="email"]').value;
-    const btn   = form.querySelector('button[type="submit"]');
+    const btn = form.querySelector('button[type="submit"]');
     btn.textContent = 'Subscribing…';
     btn.disabled = true;
     try {
-      const res = await fetch('api/newsletter.php', {
+      const res = await fetch('api/newsletter.js', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })
@@ -145,10 +145,10 @@ function animateCounter(el) {
     btn.disabled = true;
     const payload = Object.fromEntries(new FormData(form).entries());
     try {
-      const res  = await fetch('api/contact.php', {
-        method : 'POST',
+      const res = await fetch('api/contact.js', {
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body   : JSON.stringify(payload)
+        body: JSON.stringify(payload)
       });
       const data = await res.json();
       if (data.success) {

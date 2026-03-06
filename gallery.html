@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery | Her Empire Brunch</title>
+    <meta name="description" content="Photo gallery from Her Empire Brunch events across Kenya." />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="icon" href="assets/Empire Logo Transparent.png" type="image/png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous" />
+    <style>
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9990;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            cursor: pointer;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: var(--radius);
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><img src="assets/Empire Logo Transparent.png"
+                    alt="Her Empire Brunch" /></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="speakers.html">Speakers</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+    <div class="mobile-nav">
+        <a href="index.html">🏠 Home</a><a href="about.html">ℹ️ About</a>
+        <a href="events.html">📅 Events</a><a href="speakers.html">🎤 Speakers</a>
+        <a href="gallery.html">🖼️ Gallery</a><a href="blog.html">✍️ Blog</a>
+        <a href="contact.html">📩 Contact</a>
+        <a href="booking.html" class="btn btn-primary">Reserve Your Seat</a>
+    </div>
+
+    <div class="page-header">
+        <span class="section-label" style="color:var(--orange-light);">Moments & Memories</span>
+        <h1>Event Gallery</h1>
+        <p style="max-width:480px; margin:0.75rem auto 0;">See the energy, the connections, and the magic that happens
+            at every Her Empire Brunch edition.</p>
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Gallery</span></div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <!-- Edition filters -->
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:2rem;" class="reveal">
+                <button class="filter-btn active"
+                    style="padding:0.6rem 1.4rem; border-radius:50px; background:var(--gradient-accent); color:white; font-weight:600; font-size:0.875rem; border:none; cursor:pointer;">All</button>
+                <button class="filter-btn"
+                    style="padding:0.6rem 1.4rem; border-radius:50px; background:var(--light-grey); color:var(--grey); font-weight:600; font-size:0.875rem; border:none; cursor:pointer;">Dec
+                    2025</button>
+                <button class="filter-btn"
+                    style="padding:0.6rem 1.4rem; border-radius:50px; background:var(--light-grey); color:var(--grey); font-weight:600; font-size:0.875rem; border:none; cursor:pointer;">Sep
+                    2025</button>
+                <button class="filter-btn"
+                    style="padding:0.6rem 1.4rem; border-radius:50px; background:var(--light-grey); color:var(--grey); font-weight:600; font-size:0.875rem; border:none; cursor:pointer;">Launch
+                    2025</button>
+            </div>
+
+            <!-- Masonry gallery -->
+            <div class="gallery-grid reveal">
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/images/hero-bg.jpg" alt="Her Empire Brunch Networking" />
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/images/speaker-1.jpg" alt="Speaker Session" />
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/images/community.jpg" alt="Community Networking" />
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/images/about.jpg" alt="Brunch Tables" />
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/images/speaker-2.jpg" alt="Entrepreneur Speaker" />
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/images/speaker-3.jpg" alt="Trade Expert" />
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/images/community.jpg" alt="Brunch Group" />
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/images/hero-bg.jpg" alt="Event Energy" />
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/images/about.jpg" alt="Women Entrepreneurs" />
+                </div>
+            </div>
+
+            <div class="text-center mt-2 reveal">
+                <p style="margin-bottom:1rem; color:var(--grey);">Want to see your photos here? Tag us on Instagram
+                    <strong>@herempirebrunch</strong></p>
+                <a href="https://instagram.com/herempirebrunch" class="btn"
+                    style="background:#E1306C; color:white; border-radius:50px; padding:0.85rem 2rem; font-weight:600;">
+                    <i class="fab fa-instagram"></i> Follow on Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-sm">
+        <div class="container">
+            <div class="cta-block reveal">
+                <h2>Be in the Next Gallery</h2>
+                <p style="color:rgba(255,255,255,0.85); max-width:460px; margin:0.75rem auto 2rem;">Reserve your seat at
+                    the next edition and become part of the Her Empire story.</p>
+                <a href="booking.html" class="btn btn-outline btn-lg">Reserve Your Seat <i
+                        class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" src="" alt="Gallery Image" onclick="event.stopPropagation()" />
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="assets/Empire Logo White.png" alt="Her Empire Brunch" class="footer-logo" />
+                    <p>Kenya's premier networking &amp; business learning experience for ambitious women entrepreneurs.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>Quick Links</h5>
+                    <a href="index.html">Home</a><a href="about.html">About</a>
+                    <a href="events.html">Events</a><a href="speakers.html">Speakers</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Resources</h5>
+                    <a href="gallery.html">Gallery</a><a href="blog.html">Blog</a>
+                    <a href="booking.html">Book a Seat</a><a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Contact</h5>
+                    <a href="mailto:hello@herempirebrunch.co.ke"><i class="fa fa-envelope" style="width:16px;"></i>
+                        Email Us</a>
+                    <a href="https://wa.me/254700000000"><i class="fab fa-whatsapp" style="width:16px;"></i>
+                        WhatsApp</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Her Empire Brunch. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        function openLightbox(el) {
+            const img = el.querySelector('img');
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.style.background = 'var(--light-grey)'; b.style.color = 'var(--grey)';
+                });
+                btn.style.background = 'var(--gradient-accent)'; btn.style.color = 'white';
+            });
+        });
+    </script>
+</body>
+
+</html>

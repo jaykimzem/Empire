@@ -1,0 +1,29 @@
+# Her Empire Brunch - .gitignore
+
+# Environment variables - NEVER commit to git!
+.env
+.env.local
+.env.production
+
+# Node
+node_modules/
+.npm/
+
+# Vercel
+.vercel/
+
+# PHP (kept for local XAMPP dev, not needed on Vercel)
+# api/*.php  <- keep tracked for XAMPP local dev reference
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log

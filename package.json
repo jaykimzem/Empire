@@ -1,0 +1,21 @@
+{
+    "name": "her-empire-brunch",
+    "version": "1.0.0",
+    "description": "Her Empire Brunch – Kenya Women's Business Networking Event Website",
+    "private": true,
+    "engines": {
+        "node": ">=18"
+    },
+    "dependencies": {
+        "@neondatabase/serverless": "^0.9.0",
+        "jsonwebtoken": "^9.0.2",
+        "node-fetch": "^3.3.2"
+    },
+    "devDependencies": {
+        "vercel": "latest"
+    },
+    "scripts": {
+        "dev": "vercel dev",
+        "deploy": "vercel --prod"
+    }
+}

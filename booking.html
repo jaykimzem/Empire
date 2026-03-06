@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book a Seat | Her Empire Brunch</title>
+    <meta name="description"
+        content="Reserve your seat at the next Her Empire Brunch event. Pay securely via M-Pesa." />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="icon" href="assets/Empire Logo Transparent.png" type="image/png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous" />
+    <style>
+        .booking-wrapper {
+            display: grid;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .booking-sidebar {
+            background: var(--light-grey);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.5rem;
+            position: sticky;
+            top: calc(var(--nav-height) + 1rem);
+        }
+
+        .booking-sidebar h4 {
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--mid-grey);
+            font-size: 0.9rem;
+        }
+
+        .sidebar-detail:last-of-type {
+            border-bottom: none;
+        }
+
+        .sidebar-detail .icon {
+            color: var(--orange);
+            width: 18px;
+            text-align: center;
+        }
+
+        .ticket-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ticket-option {
+            border: 2px solid var(--mid-grey);
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ticket-option:hover {
+            border-color: var(--orange);
+        }
+
+        .ticket-option.selected {
+            border-color: var(--orange);
+            background: rgba(255, 102, 0, 0.05);
+        }
+
+        .ticket-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .ticket-desc {
+            font-size: 0.8rem;
+            color: var(--grey);
+        }
+
+        .ticket-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--orange);
+        }
+
+        /* Step wizard */
+        .wizard-steps {
+            display: flex;
+            gap: 0;
+            margin-bottom: 2rem;
+            border-radius: 50px;
+            overflow: hidden;
+            border: 2px solid var(--mid-grey);
+        }
+
+        .wizard-step {
+            flex: 1;
+            padding: 0.7rem;
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--grey);
+            background: var(--white);
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .wizard-step.active {
+            background: var(--gradient-accent);
+            color: white;
+        }
+
+        .wizard-step.done {
+            background: rgba(255, 102, 0, 0.1);
+            color: var(--orange);
+        }
+
+        /* M-Pesa instruction box */
+        .mpesa-instructions {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border: 1px solid #bbf7d0;
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mpesa-instructions ol {
+            list-style: decimal;
+            padding-left: 1.25rem;
+            font-size: 0.9rem;
+            color: #166534;
+            margin-top: 0.5rem;
+        }
+
+        .mpesa-instructions ol li {
+            margin-bottom: 0.3rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><img src="assets/Empire Logo Transparent.png"
+                    alt="Her Empire Brunch" /></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="speakers.html">Speakers</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+    <div class="mobile-nav">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">ℹ️ About</a>
+        <a href="events.html">📅 Events</a>
+        <a href="speakers.html">🎤 Speakers</a>
+        <a href="gallery.html">🖼️ Gallery</a>
+        <a href="blog.html">✍️ Blog</a>
+        <a href="contact.html">📩 Contact</a>
+        <a href="booking.html" class="btn btn-primary">Reserve Your Seat</a>
+    </div>
+
+    <div class="page-header">
+        <span class="section-label" style="color:var(--orange-light);">Secure Your Spot</span>
+        <h1>Book Your Seat</h1>
+        <p style="max-width:480px; margin:0.75rem auto 0;">Register and pay via M-Pesa in under 2 minutes. Your seat is
+            confirmed instantly.</p>
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Book a Seat</span></div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="booking-wrapper" id="booking-wrapper" style="max-width:900px; margin:0 auto;">
+
+                <!-- MAIN FORM AREA -->
+                <div>
+                    <!-- Step Wizard -->
+                    <div class="wizard-steps">
+                        <div class="wizard-step active" id="step-indicator-1">1. Details</div>
+                        <div class="wizard-step" id="step-indicator-2">2. Ticket</div>
+                        <div class="wizard-step" id="step-indicator-3">3. Payment</div>
+                        <div class="wizard-step" id="step-indicator-4">4. Confirm</div>
+                    </div>
+
+                    <!-- STEP 1: Personal Details -->
+                    <div id="step-1">
+                        <h3 style="margin-bottom:1.5rem;">Your Details</h3>
+                        <div class="form-group">
+                            <label for="full-name">Full Name *</label>
+                            <input type="text" id="full-name" name="full_name" placeholder="e.g. Jane Muthoni"
+                                required />
+                        </div>
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="07XX XXX XXX" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">Your City *</label>
+                            <select id="city" name="city" required>
+                                <option value="">Select your city</option>
+                                <option>Nairobi</option>
+                                <option>Mombasa</option>
+                                <option>Kisumu</option>
+                                <option>Nakuru</option>
+                                <option>Eldoret</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="business-status">Business Status (Optional)</label>
+                            <select id="business-status" name="business_status">
+                                <option value="">Select your status</option>
+                                <option>Aspiring Entrepreneur (No Business Yet)</option>
+                                <option>Side Hustle / Startup (0–1 Year)</option>
+                                <option>Growing Business (1–3 Years)</option>
+                                <option>Established Business (3+ Years)</option>
+                                <option>Currently Employed — Exploring Business</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="how-heard">How did you hear about us? (Optional)</label>
+                            <select id="how-heard" name="how_heard">
+                                <option value="">Select one</option>
+                                <option>Instagram</option>
+                                <option>Facebook</option>
+                                <option>WhatsApp Group</option>
+                                <option>Friend / Referral</option>
+                                <option>TikTok</option>
+                                <option>Google Search</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary btn-lg" onclick="goToStep(2)" style="width:100%;">Next: Choose
+                            Ticket <i class="fa fa-arrow-right"></i></button>
+                    </div>
+
+                    <!-- STEP 2: Ticket Selection -->
+                    <div id="step-2" style="display:none;">
+                        <h3 style="margin-bottom:1.5rem;">Choose Your Ticket</h3>
+                        <div class="ticket-options">
+                            <div class="ticket-option selected" onclick="selectTicket(this, 'Standard Ticket', 2500)"
+                                data-price="2500">
+                                <div>
+                                    <p class="ticket-name">🎟 Standard Seat</p>
+                                    <p class="ticket-desc">Full event access, brunch, networking sessions, goodie bag
+                                    </p>
+                                </div>
+                                <span class="ticket-price">KES 2,500</span>
+                            </div>
+                            <div class="ticket-option" onclick="selectTicket(this, 'VIP Seat', 5000)" data-price="5000">
+                                <div>
+                                    <p class="ticket-name">👑 VIP Seat</p>
+                                    <p class="ticket-desc">Front row, exclusive mentor speed session, premium goodie
+                                        bag, after-brunch networking</p>
+                                </div>
+                                <span class="ticket-price">KES 5,000</span>
+                            </div>
+                            <div class="ticket-option" onclick="selectTicket(this, 'Group (3 Seats)', 6500)"
+                                data-price="6500">
+                                <div>
+                                    <p class="ticket-name">👭 Group of 3</p>
+                                    <p class="ticket-desc">Bring 2 friends and save! 3 standard tickets at a discount
+                                    </p>
+                                </div>
+                                <span class="ticket-price">KES 6,500</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:1rem;">
+                            <button class="btn btn-outline-dark" onclick="goToStep(1)"><i class="fa fa-arrow-left"></i>
+                                Back</button>
+                            <button class="btn btn-primary btn-lg" onclick="goToStep(3)" style="flex:1;">Next: Payment
+                                <i class="fa fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: M-Pesa Payment -->
+                    <div id="step-3" style="display:none;">
+                        <h3 style="margin-bottom:1.5rem;">Pay via M-Pesa</h3>
+                        <div class="mpesa-box">
+                            <div class="mpesa-logo-row">
+                                <span class="mpesa-logo-badge">M-PESA</span>
+                                <span style="font-size:0.9rem; color:var(--grey);">Lipa na M-Pesa — STK Push</span>
+                            </div>
+                            <div class="mpesa-instructions">
+                                <strong style="color:#166534;">How it works:</strong>
+                                <ol>
+                                    <li>Enter your M-Pesa phone number below</li>
+                                    <li>Click <strong>Send Payment Request</strong></li>
+                                    <li>Check your phone for an M-Pesa pop-up</li>
+                                    <li>Enter your M-Pesa PIN to complete payment</li>
+                                    <li>Your booking is confirmed instantly ✅</li>
+                                </ol>
+                            </div>
+                            <div class="form-group">
+                                <label for="mpesa-phone">M-Pesa Phone Number *</label>
+                                <input type="tel" id="mpesa-phone" placeholder="07XX XXX XXX" required />
+                                <small
+                                    style="color:var(--grey); font-size:0.8rem; margin-top:0.3rem; display:block;">Must
+                                    be a registered Safaricom M-Pesa number</small>
+                            </div>
+                            <div
+                                style="display:flex; align-items:center; justify-content:space-between; padding:1rem 0; border-top:1px solid var(--mid-grey); border-bottom:1px solid var(--mid-grey); margin-bottom:1.5rem;">
+                                <span style="font-weight:600;">Amount to Pay:</span>
+                                <span style="font-size:1.4rem; font-weight:700; color:var(--orange);"
+                                    id="amount-display">KES 2,500</span>
+                            </div>
+                            <!-- Payment status area -->
+                            <div id="payment-status" class="payment-status">
+                                <div class="status-icon status-pending" id="status-icon">📱</div>
+                                <h4 id="status-title">Sending payment request…</h4>
+                                <p id="status-message">Check your phone for an M-Pesa PIN prompt.</p>
+                            </div>
+                            <div id="pay-btn-area">
+                                <div style="display:flex; gap:1rem;">
+                                    <button class="btn btn-outline-dark" onclick="goToStep(2)"><i
+                                            class="fa fa-arrow-left"></i> Back</button>
+                                    <button class="btn btn-primary btn-lg" onclick="initiatePayment()" style="flex:1;"
+                                        id="pay-btn">
+                                        <i class="fa fa-lock"></i> Send Payment Request (KES <span
+                                            id="pay-amount">2,500</span>)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: Confirmation -->
+                    <div id="step-4" style="display:none; text-align:center; padding:2rem 0;">
+                        <div style="font-size:5rem; margin-bottom:1rem;">🎉</div>
+                        <h2 style="margin-bottom:0.75rem;">You're In the Empire!</h2>
+                        <p style="max-width:480px; margin:0 auto 1.5rem;">Your booking is confirmed. You'll receive an
+                            SMS and email with your ticket details shortly. See you at the brunch!</p>
+                        <div
+                            style="background:var(--light-grey); border-radius:var(--radius); padding:1.5rem; max-width:400px; margin:0 auto 2rem; text-align:left;">
+                            <p style="margin-bottom:0.5rem;"><strong>Event:</strong> Her Empire Brunch — Spring Edition
+                            </p>
+                            <p style="margin-bottom:0.5rem;"><strong>Date:</strong> Saturday, April 26, 2026</p>
+                            <p style="margin-bottom:0.5rem;"><strong>Venue:</strong> Trademark Hotel, Westlands, Nairobi
+                            </p>
+                            <p style="margin-bottom:0.5rem;"><strong>Time:</strong> 10:00 AM – 3:00 PM</p>
+                            <p><strong>Status:</strong> <span style="color:#16a34a; font-weight:700;">✅ Confirmed</span>
+                            </p>
+                        </div>
+                        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:1rem;">
+                            <a href="index.html" class="btn btn-outline-dark">Back to Home</a>
+                            <a href="https://wa.me/254700000000?text=I%20just%20booked%20my%20seat%20at%20Her%20Empire%20Brunch!%20🎉"
+                                class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Share on WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIDEBAR -->
+                <div class="booking-sidebar" style="display:none;" id="booking-sidebar">
+                    <h4>📅 Event Summary</h4>
+                    <div class="sidebar-detail">
+                        <span class="icon"><i class="fa fa-calendar"></i></span>
+                        <div><strong>April 26, 2026</strong><br /><small style="color:var(--grey);">10:00 AM – 3:00
+                                PM</small></div>
+                    </div>
+                    <div class="sidebar-detail">
+                        <span class="icon"><i class="fa fa-map-marker-alt"></i></span>
+                        <div><strong>Trademark Hotel</strong><br /><small style="color:var(--grey);">Westlands,
+                                Nairobi</small></div>
+                    </div>
+                    <div class="sidebar-detail">
+                        <span class="icon"><i class="fa fa-ticket-alt"></i></span>
+                        <div><span id="sidebar-ticket">Standard Ticket</span><br /><strong style="color:var(--orange);"
+                                id="sidebar-price">KES 2,500</strong></div>
+                    </div>
+                    <div class="sidebar-detail">
+                        <span class="icon"><i class="fa fa-users"></i></span>
+                        <div>200+ women attending<br /><small style="color:var(--grey);">Very few seats left</small>
+                        </div>
+                    </div>
+                    <hr style="border:none; border-top:1px solid var(--mid-grey); margin: 1rem 0;" />
+                    <p style="font-size:0.82rem; color:var(--grey); text-align:center;">🔒 Secure M-Pesa checkout. No
+                        card information needed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="assets/Empire Logo White.png" alt="Her Empire Brunch" class="footer-logo" />
+                    <p>Kenya's premier networking &amp; business learning experience for ambitious women entrepreneurs.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>Quick Links</h5>
+                    <a href="index.html">Home</a><a href="about.html">About</a>
+                    <a href="events.html">Events</a><a href="speakers.html">Speakers</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Resources</h5>
+                    <a href="gallery.html">Gallery</a><a href="blog.html">Blog</a>
+                    <a href="booking.html">Book a Seat</a><a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Contact</h5>
+                    <a href="mailto:hello@herempirebrunch.co.ke"><i class="fa fa-envelope" style="width:16px;"></i>
+                        Email Us</a>
+                    <a href="https://wa.me/254700000000"><i class="fab fa-whatsapp" style="width:16px;"></i>
+                        WhatsApp</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Her Empire Brunch. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/mpesa.js"></script>
+    <script>
+        let selectedPrice = 2500;
+        let selectedTicketName = 'Standard Ticket';
+
+        function goToStep(n) {
+            // Validate step 1
+            if (n === 2) {
+                const name = document.getElementById('full-name').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const city = document.getElementById('city').value;
+                if (!name || !phone || !email || !city) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+            }
+            for (let i = 1; i <= 4; i++) {
+                const s = document.getElementById('step-' + i);
+                if (s) s.style.display = i === n ? 'block' : 'none';
+                const si = document.getElementById('step-indicator-' + i);
+                if (si) {
+                    si.classList.remove('active', 'done');
+                    if (i === n) si.classList.add('active');
+                    else if (i < n) si.classList.add('done');
+                }
+            }
+            // Show sidebar from step 2 onward
+            const sidebar = document.getElementById('booking-sidebar');
+            if (sidebar) sidebar.style.display = n >= 2 ? 'block' : 'none';
+            // Update booking wrapper layout
+            const wrapper = document.getElementById('booking-wrapper');
+            if (wrapper) {
+                wrapper.style.gridTemplateColumns = n >= 2 ? '1fr 300px' : '1fr';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectTicket(el, name, price) {
+            document.querySelectorAll('.ticket-option').forEach(t => t.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedPrice = price;
+            selectedTicketName = name;
+            document.getElementById('amount-display').textContent = 'KES ' + price.toLocaleString();
+            document.getElementById('pay-amount').textContent = price.toLocaleString();
+            document.getElementById('sidebar-ticket').textContent = name;
+            document.getElementById('sidebar-price').textContent = 'KES ' + price.toLocaleString();
+        }
+    </script>
+</body>
+
+</html>

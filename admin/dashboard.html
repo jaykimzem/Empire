@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Her Empire Brunch</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous" />
+    <style>
+        body {
+            display: flex;
+            background: var(--light-grey);
+        }
+
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                display: none;
+            }
+
+            .admin-sidebar.open {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 100;
+                overflow-y: auto;
+            }
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .admin-table-wrapper {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar" id="admin-sidebar">
+        <div style="padding-bottom:1.5rem; margin-bottom:1.5rem; border-bottom:1px solid rgba(255,255,255,0.08);">
+            <img src="../assets/Empire Logo White.png" alt="Her Empire Brunch"
+                style="height:52px; margin-bottom:0.5rem;" />
+            <p style="color:rgba(255,255,255,0.4); font-size:0.78rem;">Admin Portal</p>
+        </div>
+        <nav>
+            <a href="dashboard.html" class="active"><i class="fa fa-tachometer-alt fa-fw"></i> Dashboard</a>
+            <a href="#registrations"><i class="fa fa-users fa-fw"></i> Registrations</a>
+            <a href="#payments"><i class="fa fa-credit-card fa-fw"></i> Payments</a>
+            <a href="#events"><i class="fa fa-calendar fa-fw"></i> Events</a>
+            <a href="#newsletter"><i class="fa fa-envelope fa-fw"></i> Newsletter</a>
+        </nav>
+        <div style="margin-top:auto; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.08);">
+            <a href="../index.html" style="color:rgba(255,255,255,0.5); font-size:0.85rem;"><i
+                    class="fa fa-external-link-alt fa-fw"></i> View Website</a><br /><br />
+            <a href="#" onclick="logout()" style="color:rgba(255,102,0,0.8); font-size:0.85rem;"><i
+                    class="fa fa-sign-out-alt fa-fw"></i> Logout</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main" style="flex:1; max-height:100vh; overflow-y:auto;">
+        <div class="top-bar">
+            <div>
+                <h2 style="font-size:1.5rem; margin-bottom:0.1rem;">Dashboard</h2>
+                <p style="font-size:0.85rem;">Welcome back, Admin 👑</p>
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                <button class="btn btn-outline-dark btn-sm" onclick="exportCSV()"><i class="fa fa-download"></i> Export
+                    CSV</button>
+                <button class="btn btn-primary btn-sm" onclick="openAddEventModal()"><i class="fa fa-plus"></i> Add
+                    Event</button>
+            </div>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="grid grid-4" style="margin-bottom:2rem;" id="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-icon"><i class="fa fa-users"></i></div>
+                <div>
+                    <h3 id="stat-total">—</h3>
+                    <p>Total Registrations</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon" style="background:rgba(255,51,153,0.12); color:var(--pink);"><i
+                        class="fa fa-check-circle"></i></div>
+                <div>
+                    <h3 id="stat-confirmed">—</h3>
+                    <p>Confirmed Payments</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon" style="background:rgba(22,163,74,0.1); color:#16a34a;"><i
+                        class="fa fa-money-bill-wave"></i></div>
+                <div>
+                    <h3 id="stat-revenue">—</h3>
+                    <p>Total Revenue (KES)</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon" style="background:rgba(59,130,246,0.1); color:#3b82f6;"><i
+                        class="fa fa-calendar-check"></i></div>
+                <div>
+                    <h3 id="stat-events">—</h3>
+                    <p>Active Events</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- REGISTRATIONS TABLE -->
+        <div id="registrations" class="section-header">
+            <h3>Recent Registrations</h3>
+            <input type="search" id="search-input" placeholder="Search name, email, phone…"
+                style="padding:0.5rem 1rem; border:1.5px solid var(--mid-grey); border-radius:50px; font-size:0.87rem; outline:none; width:220px;"
+                onkeyup="filterTable()" />
+        </div>
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>City</th>
+                        <th>Ticket</th>
+                        <th>Amount</th>
+                        <th>Payment</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="registrations-tbody">
+                    <tr>
+                        <td colspan="9" style="text-align:center; padding:2rem; color:var(--grey);">Loading
+                            registrations…</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- EVENTS MANAGEMENT -->
+        <div id="events" style="margin-top:2rem;">
+            <div class="section-header">
+                <h3>Events</h3>
+                <button class="btn btn-primary btn-sm" onclick="openAddEventModal()"><i class="fa fa-plus"></i> Add New
+                    Event</button>
+            </div>
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Event Name</th>
+                            <th>Date</th>
+                            <th>Venue</th>
+                            <th>Registrations</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="events-tbody">
+                        <tr>
+                            <td colspan="7" style="text-align:center; padding:2rem; color:var(--grey);">Loading events…
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <p style="font-size:0.8rem; color:var(--grey); margin-top:2rem; text-align:center;">&copy; 2026 Her Empire
+            Brunch Admin Portal</p>
+    </main>
+
+    <!-- ADD EVENT MODAL -->
+    <div id="event-modal"
+        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:200; align-items:center; justify-content:center; padding:1.5rem;">
+        <div
+            style="background:white; border-radius:var(--radius-lg); padding:2rem; width:100%; max-width:480px; max-height:90vh; overflow-y:auto;">
+            <h3 style="margin-bottom:1.5rem;">Add New Event</h3>
+            <form id="event-form">
+                <div class="form-group"><label>Event Name *</label><input type="text" name="name" required /></div>
+                <div class="grid grid-2">
+                    <div class="form-group"><label>Date *</label><input type="date" name="event_date" required /></div>
+                    <div class="form-group"><label>Time</label><input type="time" name="event_time" value="10:00" />
+                    </div>
+                </div>
+                <div class="form-group"><label>Venue *</label><input type="text" name="venue"
+                        placeholder="e.g. Trademark Hotel, Westlands" required /></div>
+                <div class="form-group"><label>City *</label><select name="city" required>
+                        <option>Nairobi</option>
+                        <option>Mombasa</option>
+                        <option>Kisumu</option>
+                        <option>Nakuru</option>
+                        <option>Other</option>
+                    </select></div>
+                <div class="grid grid-2">
+                    <div class="form-group"><label>Standard Price (KES) *</label><input type="number"
+                            name="price_standard" value="2500" required /></div>
+                    <div class="form-group"><label>VIP Price (KES)</label><input type="number" name="price_vip"
+                            value="5000" /></div>
+                </div>
+                <div class="form-group"><label>Description</label><textarea name="description" rows="3"></textarea>
+                </div>
+                <div style="display:flex; gap:0.75rem; margin-top:0.5rem;">
+                    <button type="button" class="btn btn-outline-dark" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex:1;">Save Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
